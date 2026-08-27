@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="styles.css" />
+<style>
+body{margin:0;}
+.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:22px;
+  padding:40px 20px;background:var(--color-neutral-200,#e6e7e9);
+  background-image:radial-gradient(circle at 1px 1px, color-mix(in srgb,#1d1f20 8%,transparent) 1px, transparent 0);
+  background-size:22px 22px;}
+.head{font-family:var(--font-heading);font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+  font-size:15px;color:#1d1f20;display:flex;align-items:center;gap:12px;}
+.head::before{content:"";width:30px;height:3px;background:#64aa44;}
+.phone{position:relative;width:390px;height:844px;flex:none;background:#0f160c;border-radius:52px;
+  padding:13px;box-shadow:0 40px 80px -30px rgba(15,22,12,.55),0 0 0 2px rgba(255,255,255,.04) inset;}
+.screen{position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;background:#fff;}
+.screen iframe{width:390px;height:844px;border:0;display:block;}
+.notch{position:absolute;top:13px;left:50%;transform:translateX(-50%);z-index:5;
+  width:120px;height:31px;background:#0f160c;border-radius:0 0 18px 18px;}
+.hint{font-size:13px;color:color-mix(in srgb,#1d1f20 60%,transparent);max-width:44ch;text-align:center;line-height:1.5;}
+</style>
+</helmet>
+<div class="stage">
+  <div class="head">BRL Contracting — mobile preview</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <iframe src="index.dc.html" title="BRL Contracting mobile preview" scrolling="yes"></iframe>
+    </div>
+  </div>
+  <p class="hint">This is the live site at phone width (390px). Scroll inside the frame. Edits to the main site show here on reload.</p>
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<title>Request a Quote | Commercial Shopfitting Melbourne | BRL Contracting</title>
+<meta name="description" content="Request a quote for your commercial or retail fit out, total fit out or shop front. BRL Contracting serves Melbourne, Victoria and all of Australia. Fast, clear pricing.">
+<meta name="keywords" content="Commercial fit outs, Total fit outs, shop fronts, Melbourne shop front, retail shopfitting, commercial shopfitting Melbourne, shop fitters Victoria, fit out Australia">
+<meta name="author" content="BRL Contracting">
+<meta name="robots" content="index, follow">
+<meta name="geo.region" content="AU-VIC">
+<meta name="geo.placename" content="Melbourne, Victoria, Australia">
+<meta name="geo.position" content="-37.9925;145.1146">
+<meta name="ICBM" content="-37.9925, 145.1146">
+<link rel="canonical" href="https://www.brlcontracting.com.au/request-a-quote">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BRL Contracting">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Request a Quote | Commercial Shopfitting Melbourne | BRL Contracting">
+<meta property="og:description" content="Request a quote for your commercial or retail fit out, total fit out or shop front. BRL Contracting serves Melbourne, Victoria and all of Australia.">
+<meta property="og:url" content="https://www.brlcontracting.com.au/request-a-quote">
+<meta property="og:image" content="https://www.brlcontracting.com.au/assets/brl-logo-full.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  "name": "BRL Contracting",
+  "url": "https://www.brlcontracting.com.au",
+  "telephone": "+61395450955",
+  "faxNumber": "+61395450588",
+  "address": {"@type": "PostalAddress","streetAddress": "6-8 Crawford Street","addressLocality": "Braeside","addressRegion": "VIC","postalCode": "3195","addressCountry": "AU"},
+  "areaServed": ["Melbourne", "Victoria"],
+  "foundingDate": "2005",
+  "priceRange": "$$",
+  "description": "Commercial shopfitting contractor delivering retail, hospitality and office fitouts across Melbourne and Victoria."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question","name": "What areas does BRL Contracting service?","acceptedAnswer": {"@type": "Answer","text": "BRL Contracting is based in Braeside and services metropolitan Melbourne and Victoria-wide. Get in touch if your site is further afield — we can often still help."}},
+    {"@type": "Question","name": "How long does a typical shopfitting project take?","acceptedAnswer": {"@type": "Answer","text": "Timeframes depend on scope, but most retail and hospitality fitouts run from a few weeks to a few months. We'll give you a realistic program as part of your quote."}},
+    {"@type": "Question","name": "Do you handle council permits and approvals?","acceptedAnswer": {"@type": "Answer","text": "Yes, we can manage permit and approval requirements as part of the project so you don't have to navigate council processes yourself."}},
+    {"@type": "Question","name": "What's included in a BRL Contracting quote?","acceptedAnswer": {"@type": "Answer","text": "Every quote sets out a clear scope of works, an itemised price, and a proposed timeframe, so you know exactly what you're agreeing to before work starts."}},
+    {"@type": "Question","name": "Can you fit out a space while it's still trading?","acceptedAnswer": {"@type": "Answer","text": "In many cases, yes. We can plan works in stages or after hours to minimise disruption to an operating business — tell us about your situation when you submit a request."}}
+  ]
+}
+</script>
+<style>
+:root{
+  --ink:#1c1c1a;--paper:#f2f1ed;--panel:#e9e8e2;--line:#c9c7bd;
+  --green:#55963a;--green-dark:#3f6f2b;--rust:#c1602c;--muted:#75746b;--white:#fdfdfb;
+  --radius:2px;
+  --serif-display:'Barlow Condensed', sans-serif;--mono:'Barlow Condensed', sans-serif;--sans:'Barlow', sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}*{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;}
+a{color:var(--green-dark);}
+.qp-wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+.topbar{border-bottom:1px solid var(--line);background:var(--white);}
+.topbar .qp-wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;}
+.logo-group{display:flex;align-items:center;gap:12px;}
+.logo-mark{width:60px;height:34px;flex:none;}
+.logo{font-family:var(--mono);font-weight:700;letter-spacing:0.06em;font-size:14px;text-transform:uppercase;}
+.logo span{color:var(--green);}
+.topbar .phone{font-family:var(--mono);font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;}
+.topbar .phone:hover{color:var(--green-dark);}
+.back-link{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-right:auto;margin-left:20px;}
+.back-link:hover{color:var(--green-dark);}
+.hero{background:var(--ink);color:var(--paper);padding:56px 0 40px;}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#9fb98a;margin:0 0 14px;}
+h1{font-family:var(--serif-display);font-weight:500;font-size:clamp(32px,5vw,52px);line-height:1.02;margin:0 0 18px;text-transform:uppercase;letter-spacing:-0.01em;}
+.hero p.sub{font-size:17px;max-width:560px;color:#d8d6cd;margin:0 0 22px;}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:0.03em;border:1px solid #45443c;padding:8px 14px;border-radius:999px;color:#e7e5db;}
+.badge svg{width:13px;height:13px;flex:none;}
+.trust{background:var(--white);border-bottom:1px solid var(--line);}
+.trust .qp-wrap{display:grid;grid-template-columns:repeat(4,1fr);}
+.trust .stat{padding:20px 22px;border-left:1px solid var(--line);font-family:var(--mono);}
+.trust .stat:first-child{border-left:none;}
+.trust .stat b{display:block;font-size:19px;font-family:var(--sans);font-weight:700;margin-bottom:2px;}
+.trust .stat span{font-size:11px;color:var(--muted);letter-spacing:0.04em;text-transform:uppercase;}
+@media (max-width:760px){.trust .qp-wrap{grid-template-columns:repeat(2,1fr);}.trust .stat:nth-child(3){border-left:none;}}
+main.qp-main{padding:52px 0 64px;}
+.grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:48px;align-items:start;}
+@media (max-width:860px){.grid{grid-template-columns:1fr;}}
+.section-label{font-family:var(--mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-dark);margin:0 0 18px;display:flex;align-items:center;gap:10px;}
+.section-label.lg{font-size:22px;}
+.section-label::after{content:"";flex:1;height:1px;background:var(--line);}
+.info-col{padding-top:36px;}
+.info-item{display:flex;gap:14px;margin-bottom:22px;}
+.info-item .ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--green-dark);}
+.info-item .ic svg{width:16px;height:16px;}
+.info-item h3{margin:0 0 3px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;font-family:var(--mono);color:var(--muted);}
+.info-item p{margin:0;font-size:15px;font-weight:500;}
+.info-item p a{color:var(--ink);text-decoration:none;}
+.info-item p a:hover{color:var(--green-dark);}
+.service-note{font-size:14px;color:var(--muted);padding:14px 16px;background:var(--panel);border-left:3px solid var(--green);margin:24px 0 32px;}
+.process{margin-top:8px;}
+.process ol{list-style:none;margin:0;padding:0;}
+.process li{display:flex;gap:14px;padding:12px 0;background-image:linear-gradient(90deg, var(--line) 0, var(--line) 4px, transparent 4px, transparent 9px);background-repeat:repeat-x;background-size:9px 1px;background-position:top left;}
+.process li:first-child{background-image:none;}
+.process .num{font-family:var(--mono);font-weight:700;color:var(--green);font-size:13px;flex:none;width:22px;}
+.process .txt b{display:block;font-size:14px;margin-bottom:2px;}
+.process .txt span{font-size:13px;color:var(--muted);}
+.form-panel{position:relative;background:var(--white);border:1px solid var(--line);padding:36px 32px 32px;}
+.corner{position:absolute;width:16px;height:16px;color:var(--ink);opacity:0.5;}
+.corner svg{width:100%;height:100%;}
+.corner.tl{top:-8px;left:-8px;}.corner.tr{top:-8px;right:-8px;}.corner.bl{bottom:-8px;left:-8px;}.corner.br{bottom:-8px;right:-8px;}
+.stamp{position:absolute;top:20px;right:32px;font-family:var(--mono);font-size:10px;letter-spacing:0.06em;color:var(--muted);border:1px solid var(--line);padding:4px 8px;text-transform:uppercase;background:var(--paper);}
+.form-panel h2{font-family:var(--mono);font-size:22px;text-transform:uppercase;margin:0 0 6px;letter-spacing:0.02em;}
+.form-panel .form-sub{font-size:13.5px;color:var(--muted);margin:0 0 26px;max-width:420px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:520px){.field-row{grid-template-columns:1fr;}}
+.field{margin-bottom:18px;}
+.field label{display:flex;align-items:baseline;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.field label .fcode{color:var(--green);font-weight:700;}
+.field label .req{color:var(--rust);}
+.field input,.field select,.field textarea{width:100%;font-family:var(--sans);font-size:14.5px;padding:11px 12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);transition:border-color .15s ease, background .15s ease;}
+.field input::placeholder,.field textarea::placeholder{color:#96958b;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green);background:var(--white);}
+.field textarea{resize:vertical;min-height:240px;}
+.file-field{border:1px dashed var(--line);background:var(--panel);padding:14px;font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.file-field input[type=file]{font-family:var(--sans);font-size:12.5px;max-width:100%;}
+.file-hint{font-size:11.5px;color:var(--muted);margin-top:6px;}
+.honeypot{position:absolute;left:-9999px;opacity:0;pointer-events:none;}
+.submit-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px;}
+button.submit{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:0.05em;text-transform:uppercase;background:var(--green);color:var(--white);border:none;padding:15px 30px;cursor:pointer;border-radius:var(--radius);transition:background .15s ease, transform .1s ease;}
+button.submit:hover{background:var(--green-dark);}
+button.submit:active{transform:translateY(1px);}
+button.submit:focus-visible{outline:3px solid var(--rust);outline-offset:2px;}
+.alt-contact{font-size:12.5px;color:var(--muted);}
+.alt-contact a{color:var(--green-dark);font-weight:600;}
+.form-status{margin-top:16px;font-size:13.5px;padding:12px 14px;border-radius:var(--radius);display:none;}
+.form-status.show{display:block;}
+.form-status.ok{background:#e7efe0;color:var(--green-dark);border:1px solid #c3d6b1;}
+.form-status.err{background:#f7e4dc;color:#8a3b17;border:1px solid #e4b79f;}
+.faq{padding:8px 0 64px;}
+.faq h2.section-title{font-family:var(--mono);font-size:26px;text-transform:uppercase;margin:0 0 26px;}
+details.qa{border-top:1px solid var(--line);padding:16px 0;}
+details.qa:last-of-type{border-bottom:1px solid var(--line);}
+details.qa summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;font-size:15.5px;}
+details.qa summary::-webkit-details-marker{display:none;}
+details.qa summary .plus{font-family:var(--mono);color:var(--green);flex:none;font-size:18px;transition:transform .15s ease;}
+details.qa[open] summary .plus{transform:rotate(45deg);}
+details.qa p{margin:12px 0 0;color:var(--muted);font-size:14.5px;max-width:680px;}
+footer.qp-foot{background:var(--ink);color:#a9a89e;padding:26px 0;font-size:12.5px;}
+footer.qp-foot .qp-wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+footer.qp-foot a{color:#d8d6cd;}
+</style>
+<script>
+(function(){
+  // Preserve the preview's query string when navigating between local pages,
+  // handling links rendered dynamically (e.g. the blog list) via click delegation.
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var h = a.getAttribute('href');
+    if(!h || h.indexOf('.dc.html') < 0) return;
+    if(/^https?:|^\/\//.test(h)) return;
+    var qs = location.search || '';
+    if(!qs || h.indexOf('?') >= 0) return;
+    var hash = '', base = h, hi = h.indexOf('#');
+    if(hi >= 0){ base = h.slice(0, hi); hash = h.slice(hi); }
+    e.preventDefault();
+    location.href = base + qs + hash;
+  }, true);
+})();
+</script>
+</helmet>
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-bg-color="#f2f2f3">
+    <rect width="100" height="100" fill="#f2f2f3"/>
+    <text x="50" y="58" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="26" letter-spacing="1" text-anchor="middle" fill="#64aa44">QUOTE</text>
+    <rect x="30" y="66" width="40" height="3" fill="#64aa44"/>
+  </svg>
+</template>
+<div>
+
+<div class="topbar">
+  <div class="qp-wrap">
+    <div class="logo-group">
+      <image-slot id="logo-quote" style="width:115px;height:53px;flex:none" shape="rect" fit="contain" src="assets/brl-logo-nofine.webp" placeholder="Drop logo" role="img" aria-label="BRL Contracting logo"></image-slot>
+    </div>
+    <a class="back-link" href="index.dc.html">← Back to site</a>
+    <a class="phone" href="tel:+61395450955">
+      <svg viewBox="0 0 24 24" fill="none" width="14" height="14"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z" stroke="currentColor" stroke-width="1.6"></path></svg>
+      (03) 9545 0955
+    </a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="qp-wrap">
+    <img src="assets/brl-logo-nofine.webp" alt="BRL Contracting logo" style="width:170px;height:auto;aspect-ratio:1307/594;flex:none;display:block;margin-bottom:22px">
+    <h1 style="font-size: 88px; font-weight: 600">Request a Shopfitting Quote</h1>
+    <p class="sub">Tell us about your site, scope and timeframe. We'll come back with a clear, itemised quote — no vague estimates, no pressure.</p>
+    <div class="badge-row">
+      <span class="badge">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"></circle></svg>
+        Typical response: 1 business day
+      </span>
+      <span class="badge">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" stroke="currentColor" stroke-width="1.8"></path></svg>
+        Servicing metro Melbourne &amp; VIC-wide
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="qp-wrap">
+    <div class="stat"><b>20+</b><span>Years trading (est. 2005)</span></div>
+    <div class="stat"><b>2000+</b><span>Fitouts completed</span></div>
+    <div class="stat"><b>Best Shopfitter '21</b><span>Vic Building &amp; Eng. Awards</span></div>
+    <div class="stat"><b>Braeside, VIC</b><span>Factory &amp; office</span></div>
+  </div>
+</section>
+
+<main class="qp-wrap qp-main">
+  <div class="grid">
+
+    <div class="info-col">
+      <p class="section-label lg">Get in touch</p>
+
+      <div class="info-item">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z" stroke="currentColor" stroke-width="1.6"></path></svg></div>
+        <div><h3>Phone</h3><p><a href="tel:+61395450955">(03) 9545 0955</a></p></div>
+      </div>
+
+      <div class="info-item">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" stroke="currentColor" stroke-width="1.6"></path><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"></circle></svg></div>
+        <div><h3>Factory &amp; office</h3><p>6–8 Crawford Street, Braeside VIC 3195</p></div>
+      </div>
+
+      <div class="info-item">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.6"></path><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6"></path></svg></div>
+        <div><h3>Email</h3><p><a href="mailto:quotes@brlcontracting.com.au">quotes@brlcontracting.com.au</a></p></div>
+      </div>
+
+      <div class="info-item">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.6"></path><path d="M4 18l6-6" stroke="currentColor" stroke-width="1.6"></path></svg></div>
+        <div><h3>Fax</h3><p>(03) 9545 0588</p></div>
+      </div>
+
+      <div class="service-note">
+        We service metropolitan Melbourne and Victoria-wide. Site outside VIC? Get in touch — we can often still help.
+      </div>
+
+      <p class="section-label lg">What happens next</p>
+      <div class="process">
+        <ol>
+          <li><span class="num">01</span><span class="txt"><b>You submit the form</b><span>Give us as much detail as you can — site, scope, timeframe.</span></span></li>
+          <li><span class="num">02</span><span class="txt"><b>We call to scope it</b><span>A quick call or site visit to confirm what's involved.</span></span></li>
+          <li><span class="num">03</span><span class="txt"><b>You get a fixed quote</b><span>Itemised pricing and a realistic program, in writing.</span></span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="form-panel">
+      <span class="stamp">Quote request</span>
+
+      <h2>Project details</h2>
+      <p class="form-sub">Fields marked <span style="color:var(--rust)">*</span> are required. The more detail you give us, the more accurate your quote will be.</p>
+
+      <form id="quoteForm" novalidate="novalidate">
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Leave blank</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="name"><span class="fcode">01</span> Name <span class="req">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Your name" required="required">
+          </div>
+          <div class="field">
+            <label for="company"><span class="fcode">02</span> Company</label>
+            <input type="text" id="company" name="company" placeholder="Company">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="email"><span class="fcode">03</span> Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" required="required">
+          </div>
+          <div class="field">
+            <label for="phone"><span class="fcode">04</span> Phone <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="Phone" required="required">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="service"><span class="fcode">05</span> Service <span class="req">*</span></label>
+            <select id="service" name="service" required="required">
+              <option value="Shopfitting">Shopfitting</option>
+              <option value="Retail fitout">Retail fitout</option>
+              <option value="Hospitality fitout">Hospitality fitout</option>
+              <option value="Office fitout">Office fitout</option>
+              <option value="Other commercial">Other commercial</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="suburb"><span class="fcode">06</span> Site suburb</label>
+            <input type="text" id="suburb" name="suburb" placeholder="e.g. Braeside, VIC">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="details"><span class="fcode">07</span> Project details <span class="req">*</span></label>
+          <textarea id="details" name="details" rows="10" placeholder="Tell us about your site, scope and timeframe — the more detail the better" required="required"></textarea>
+          <p class="file-hint">Drag the bottom-right corner to make this box bigger.</p>
+        </div>
+
+        <div class="field">
+          <label for="files"><span class="fcode">08</span> Plans or photos (optional)</label>
+          <div class="file-field">
+            <input type="file" id="files" name="files" multiple="multiple" accept=".pdf,.jpg,.jpeg,.png,.dwg">
+          </div>
+          <p class="file-hint">Floor plans, lease documents or site photos help us quote faster.</p>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="submit">Send request</button>
+          <span class="alt-contact">Prefer to talk? Call <a href="tel:+61395450955">(03) 9545 0955</a></span>
+        </div>
+
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<section class="qp-wrap faq">
+  <h2 class="section-title">Common questions</h2>
+
+  <details class="qa" open="open">
+    <summary>What areas do you service?<span class="plus">+</span></summary>
+    <p>We're based in Braeside and service metropolitan Melbourne and Victoria-wide. If your site is further afield, get in touch — we can often still help.</p>
+  </details>
+
+  <details class="qa">
+    <summary>How long does a typical shopfitting project take?<span class="plus">+</span></summary>
+    <p>It depends on scope, but most retail and hospitality fitouts run from a few weeks to a few months. We'll give you a realistic program as part of your quote.</p>
+  </details>
+
+  <details class="qa">
+    <summary>Do you handle council permits and approvals?<span class="plus">+</span></summary>
+    <p>Yes — we can manage permit and approval requirements as part of the project, so you don't have to navigate council processes yourself.</p>
+  </details>
+
+  <details class="qa">
+    <summary>What's included in the quote?<span class="plus">+</span></summary>
+    <p>Every quote sets out a clear scope of works, itemised pricing, and a proposed timeframe, so you know exactly what you're agreeing to before work starts.</p>
+  </details>
+
+  <details class="qa">
+    <summary>Can you fit out a space while it's still trading?<span class="plus">+</span></summary>
+    <p>In many cases, yes. We can plan works in stages or after hours to minimise disruption to an operating business — tell us about your situation when you submit a request.</p>
+  </details>
+</section>
+
+<footer class="qp-foot">
+  <div class="qp-wrap">
+    <span>© <span id="year"></span> BRL Contracting · 6–8 Crawford Street, Braeside VIC 3195</span>
+    <span><a href="tel:+61395450955">(03) 9545 0955</a> · <a href="mailto:quotes@brlcontracting.com.au">quotes@brlcontracting.com.au</a></span>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const yr = document.getElementById('year');
+    if (yr) yr.textContent = new Date().getFullYear();
+
+    const form = document.getElementById('quoteForm');
+    const status = document.getElementById('formStatus');
+    if (!form || form.dataset.wired) return;
+    form.dataset.wired = '1';
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.website.value) return; // honeypot
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const phone = form.phone.value.trim();
+      const details = form.details.value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name || !email || !phone || !details || !emailPattern.test(email)) {
+        status.textContent = 'Please fill in your name, a valid email, phone number and project details.';
+        status.className = 'form-status show err';
+        return;
+      }
+
+      const company = form.company.value.trim() || '—';
+      const service = form.service.value;
+      const suburb = form.suburb.value.trim() || '—';
+      const fileCount = form.files.files.length;
+
+      const subject = 'Shopfitting quote request — ' + (company !== '—' ? company : name);
+      const filesLine = fileCount > 0
+        ? fileCount + " file(s) — please attach manually, mailto links can't carry attachments"
+        : 'None';
+      const body =
+        'Name: ' + name + '\n' +
+        'Company: ' + company + '\n' +
+        'Email: ' + email + '\n' +
+        'Phone: ' + phone + '\n' +
+        'Service: ' + service + '\n' +
+        'Site suburb: ' + suburb + '\n' +
+        'Files attached separately: ' + filesLine + '\n\n' +
+        'Project details:\n' + details;
+
+      window.location.href = 'mailto:quotes@brlcontracting.com.au?subject=' +
+        encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+      status.textContent = 'Your email client should now be open with your request pre-filled — just hit send. If nothing opened, call us on (03) 9545 0955 instead.';
+      status.className = 'form-status show ok';
+    });
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--edge:clamp(20px,5vw,72px);--green:#64aa44;--green-700:#3f6f2b;--green-900:#21390f;}
+body{margin:0;text-wrap:pretty;}
+.site{overflow-x:clip;}
+a{color:var(--green-700);}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--edge);}
+.narrow{max-width:760px;margin:0 auto;padding:0 var(--edge);}
+.site-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);
+  padding:14px var(--edge);background:#000;border-bottom:1px solid rgba(255,255,255,.14);}
+.navlinks{display:flex;flex:1;align-items:center;justify-content:center;gap:clamp(20px,2.6vw,38px);}
+.navlinks a{color:#fff;text-decoration:none;font-family:var(--font-heading);font-weight:600;font-size:16.5px;text-transform:uppercase;letter-spacing:.09em;}
+.navlinks a:hover{color:var(--color-accent-400,#8ec96a);}
+.navlinks a.active{color:var(--green);}
+.nav-tools{display:flex;align-items:center;gap:16px;}
+.nav-phone{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-weight:600;font-size:18px;color:#fff;text-decoration:none;white-space:nowrap;}
+.nav-phone:hover{color:var(--color-accent-400,#8ec96a);}
+.btn-quote{white-space:nowrap;background:var(--green-700);border-color:var(--green-700);color:#fff;}
+.btn-quote:hover{background:var(--green-900);border-color:var(--green-900);}
+
+.art-top{padding:clamp(30px,4vw,52px) 0 clamp(22px,3vw,34px);}
+.crumbs{font-family:var(--font-heading);font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent);margin-bottom:22px;}
+.crumbs a{color:var(--green-700);text-decoration:none;}
+.pk{font-family:var(--font-heading);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--green-700);padding:6px 12px;display:inline-block;}
+.art-top h1{font-family:var(--font-heading);font-weight:600;text-transform:uppercase;letter-spacing:.005em;line-height:1.03;margin:18px 0 0;font-size:clamp(32px,4.6vw,58px);max-width:20ch;}
+.art-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:22px;font-size:14px;color:color-mix(in srgb,var(--color-text) 62%,transparent);}
+.art-meta .who{display:flex;align-items:center;gap:11px;}
+.art-meta .who b{font-family:var(--font-heading);font-weight:600;color:var(--color-text);font-size:15px;letter-spacing:.01em;}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--green-700);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-weight:600;font-size:15px;flex:none;}
+.dotm{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5;}
+
+.art-body{padding:clamp(34px,5vw,60px) 0 clamp(20px,3vw,40px);}
+.art-body p{font-size:clamp(16px,1.2vw,18px);line-height:1.7;color:color-mix(in srgb,var(--color-text) 88%,transparent);margin:0 0 22px;}
+.art-body a{color:var(--green-700);}
+.art-body h2{font-family:var(--font-heading);font-weight:600;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(22px,2.4vw,30px);margin:38px 0 14px;}
+.art-body h3{font-family:var(--font-heading);font-weight:600;font-size:clamp(20px,2vw,24px);margin:28px 0 10px;}
+.art-body ul{margin:0 0 22px;padding-left:22px;}
+.art-body li{font-size:clamp(16px,1.2vw,18px);line-height:1.6;margin-bottom:9px;color:color-mix(in srgb,var(--color-text) 85%,transparent);}
+.art-body strong{color:var(--color-text);}
+.pull{border-left:3px solid var(--green);padding:6px 0 6px 22px;margin:30px 0;font-family:var(--font-heading);font-weight:600;font-size:clamp(20px,2.2vw,27px);line-height:1.3;text-transform:uppercase;letter-spacing:.005em;color:var(--green-900);}
+.inline-fig{margin:32px 0;}
+.inline-fig img{width:100%;display:block;border:1px solid var(--color-divider);}
+.inline-fig figcaption{font-size:13px;color:color-mix(in srgb,var(--color-text) 55%,transparent);margin-top:10px;letter-spacing:.02em;}
+.loading{padding:90px 0;text-align:center;color:#8a9182;font-size:16px;}
+
+.cta{background:var(--green-900);color:#fff;padding:clamp(30px,4vw,48px) clamp(24px,4vw,48px);margin:clamp(40px,5vw,64px) 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 34px;}
+.cta h3{font-family:var(--font-heading);font-weight:600;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(22px,2.6vw,32px);margin:0;line-height:1.05;}
+.cta p{margin:8px 0 0;color:rgba(255,255,255,.82);font-size:15px;max-width:52ch;}
+.cta .btn-w{background:#fff;color:var(--green-900);border:none;font-family:var(--font-heading);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:15px 28px;text-decoration:none;white-space:nowrap;transition:transform .18s ease;}
+.cta .btn-w:hover{transform:translateX(4px);}
+
+.foot{background:#000;color:#d8dadd;padding:clamp(48px,6vw,76px) 0 30px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;}
+.foot h4{font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#aeb3b8;margin:0 0 16px;}
+.foot a{display:block;color:#cfd2d6;text-decoration:none;font-size:14.5px;padding:5px 0;}
+.foot a:hover{color:#fff;}
+.foot p{font-size:14px;line-height:1.6;color:#b3b7bc;margin:0;}
+.foot-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#9a9ea3;letter-spacing:.02em;}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr;}}
+</style>
+<script src="image-slot.js"></script>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var h = a.getAttribute('href');
+    if(!h || h.indexOf('.dc.html') < 0) return;
+    if(/^https?:|^\/\//.test(h)) return;
+    var qs = location.search || '';
+    if(!qs || h.indexOf('?') >= 0) return;
+    var hash = '', base = h, hi = h.indexOf('#');
+    if(hi >= 0){ base = h.slice(0, hi); hash = h.slice(hi); }
+    e.preventDefault();
+    location.href = base + qs + hash;
+  }, true);
+})();
+</script>
+</helmet>
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-bg-color="#f2f2f3">
+    <rect width="100" height="100" fill="#f2f2f3"/>
+    <text x="50" y="52" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="30" letter-spacing="1" text-anchor="middle" fill="#64aa44">BRL</text>
+    <text x="50" y="66" font-family="Barlow, sans-serif" font-size="8" letter-spacing="2" text-anchor="middle" fill="#3f6f2b">JOURNAL</text>
+  </svg>
+</template>
+<div class="site">
+  <nav class="site-nav">
+    <image-slot id="logo-post" style="width:115px;height:53px;flex:none" shape="rect" fit="contain" src="assets/brl-logo-nofine.webp" placeholder="Drop logo" role="img" aria-label="BRL Contracting logo"></image-slot>
+    <div class="navlinks">
+      <a href="index.dc.html">Home</a>
+      <a href="about.dc.html">About</a>
+      <a href="services.dc.html">Services</a>
+      <a href="projects.dc.html">Projects</a>
+      <a href="faq.dc.html">FAQ</a>
+      <a href="blog.dc.html" class="active">Blog</a>
+      <a href="contact.dc.html">Contact</a>
+    </div>
+    <div class="nav-tools">
+      <a class="nav-phone" href="tel:+61395450955">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        (03) 9545 0955
+      </a>
+      <a href="request-a-quote.dc.html" class="btn btn-quote">Request a quote</a>
+    </div>
+  </nav>
+
+  <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
+    <p class="loading">Loading article…</p>
+  </sc-if>
+
+  <sc-if value="{{ notFound }}" hint-placeholder-val="{{ false }}">
+    <div class="narrow" style="padding:80px 0;text-align:center">
+      <h1 style="font-family:var(--font-heading);text-transform:uppercase;font-size:36px;margin:0 0 12px">Article not found</h1>
+      <p style="color:#8a9182;font-size:16px;margin:0 0 22px">This post may have been moved or unpublished.</p>
+      <a href="blog.dc.html" class="pk" style="text-decoration:none">← Back to the journal</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasPost }}" hint-placeholder-val="{{ false }}">
+    <article>
+      <div class="narrow art-top">
+        <div class="crumbs"><a href="blog.dc.html">Blog</a> &nbsp;/&nbsp; {{ category }}</div>
+        <span class="pk">{{ category }}</span>
+        <h1>{{ title }}</h1>
+        <div class="art-meta">
+          <span class="who"><span class="avatar">BRL</span><b>BRL Contracting Team</b></span>
+          <span class="dotm"></span>
+          <span>{{ date }}</span>
+        </div>
+      </div>
+
+      <div class="narrow art-body">
+        <sc-for list="{{ blocks }}" as="blk" hint-placeholder-count="4">
+          <sc-if value="{{ blk.isP }}" hint-placeholder-val="{{ true }}"><p>{{ blk.htmlEl }}</p></sc-if>
+          <sc-if value="{{ blk.isH2 }}" hint-placeholder-val="{{ false }}"><h2>{{ blk.htmlEl }}</h2></sc-if>
+          <sc-if value="{{ blk.isH3 }}" hint-placeholder-val="{{ false }}"><h3>{{ blk.htmlEl }}</h3></sc-if>
+          <sc-if value="{{ blk.isPull }}" hint-placeholder-val="{{ false }}"><div class="pull">{{ blk.htmlEl }}</div></sc-if>
+          <sc-if value="{{ blk.isList }}" hint-placeholder-val="{{ false }}">
+            <ul><sc-for list="{{ blk.items }}" as="it" hint-placeholder-count="3"><li>{{ it.el }}</li></sc-for></ul>
+          </sc-if>
+          <sc-if value="{{ blk.isImage }}" hint-placeholder-val="{{ false }}">
+            <figure class="inline-fig">
+              {{ blk.imgEl }}
+              <sc-if value="{{ blk.hasCaption }}" hint-placeholder-val="{{ false }}"><figcaption>{{ blk.text }}</figcaption></sc-if>
+            </figure>
+          </sc-if>
+        </sc-for>
+
+        <div class="cta">
+          <div>
+            <h3>Planning a fit-out?</h3>
+            <p>Tell us about your site, scope and timeframe — we'll come back with a clear, itemised quote.</p>
+          </div>
+          <a href="request-a-quote.dc.html" class="btn-w">Request a quote →</a>
+        </div>
+      </div>
+    </article>
+  </sc-if>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <img src="assets/brl-logo-full.webp" alt="BRL Contracting logo" style="width:190px;height:auto;aspect-ratio:1307/671;flex:none;display:block">
+          <p style="margin-top:18px;max-width:36ch;">Quality commercial and shopfitting solutions across Melbourne since 2005. Design, construct, joinery and maintenance under one roof.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="about.dc.html">About us</a>
+          <a href="services.dc.html">Services</a>
+          <a href="projects.dc.html">Projects</a>
+          <a href="faq.dc.html">FAQ</a>
+          <a href="blog.dc.html">Blog</a>
+          <a href="contact.dc.html">Contact</a>
+        </div>
+        <div>
+          <h4>Get in touch</h4>
+          <a href="tel:+61395450955">(03) 9545 0955</a>
+          <a href="request-a-quote.dc.html">Request a quote</a>
+          <a href="https://www.facebook.com/brlcontracting.com.au" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.linkedin.com/company/brl-contracting" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <span>© {{ year }} BRL Contracting Pty Ltd. All rights reserved.</span>
+        <span>6–8 Crawford Street, Braeside VIC 3195</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { post: undefined };
+
+  componentDidMount(){
+    let id = '';
+    try { id = new URLSearchParams(location.search).get('id') || ''; } catch(e){}
+    fetch('posts.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => {
+        const arr = Array.isArray(d) ? d : [];
+        const p = (id && arr.find(x => x.id === id)) || arr[0] || null;
+        this.setState({ post: p });
+      })
+      .catch(() => this.setState({ post: this.sample() }));
+  }
+
+  sample(){
+    return { id:'in-house-joinery', title:'Why in-house joinery delivers better quality, speed & cost control', category:'Joinery', date:'May 14, 2026', status:'published', blocks:[
+      { type:'p', text:'When a shopfitting project runs late or over budget, the cause is often the same: too many separate suppliers, each waiting on the one before. Owning our own joinery factory removes that friction.' },
+      { type:'h2', text:'One team, one program' },
+      { type:'p', text:'Because our joinery is made on our own floor in Braeside, the people building your cabinetry are part of the same team managing your site.' },
+      { type:'pull', text:'Controlling manufacture ourselves means tighter timelines and a more consistent finish, every time.' },
+      { type:'list', text:'Finishes matched to your brand and inspected in-house\nCustom cabinetry engineered for the space\nRepairs and variations turned around fast' }
+    ] };
+  }
+
+  fmtHtml(str){
+    let h = (str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    h = h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+    h = h.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+    h = h.replace(/\+\+([^+]+)\+\+/g,'<u>$1</u>');
+    h = h.replace(/\*([^*\n]+)\*/g,'<em>$1</em>');
+    h = h.replace(/\n/g,'<br>');
+    return h;
+  }
+  fmtEl(str){ return React.createElement('span',{ dangerouslySetInnerHTML:{ __html: this.fmtHtml(str) } }); }
+
+  renderVals(){
+    const p = this.state.post;
+    const year = new Date().getFullYear();
+    if (p === undefined) return { loading:true, notFound:false, hasPost:false, blocks:[], year };
+    if (!p) return { loading:false, notFound:true, hasPost:false, blocks:[], year };
+
+    const blocks = (p.blocks||[]).map(b => {
+      const t = b.text||'', src = (b.src||'').trim();
+      return {
+        isP: b.type==='p', isH2: b.type==='h2', isH3: b.type==='h3', isPull: b.type==='pull',
+        isList: b.type==='list', isImage: b.type==='image',
+        htmlEl: this.fmtEl(t),
+        imgEl: (b.type==='image' && src) ? React.createElement('img',{ src, alt:'' }) : null,
+        text: t, hasCaption: b.type==='image' && t.trim().length>0,
+        items: b.type==='list' ? t.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>({ el: this.fmtEl(s) })) : []
+      };
+    });
+
+    if (p.title) { try { document.title = p.title + ' — BRL Contracting'; } catch(e){} }
+
+    return { loading:false, notFound:false, hasPost:true, title: p.title||'Untitled', category: p.category||'Journal', date: p.date||'', blocks, year };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--edge:clamp(20px,5vw,72px);--green:#64aa44;--green-700:#3f6f2b;--green-900:#21390f;}
+body{margin:0;text-wrap:pretty;}
+.site{overflow-x:clip;}
+a{color:var(--green-700);}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--edge);}
+.site-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);
+  padding:14px var(--edge);background:#000;border-bottom:1px solid rgba(255,255,255,.14);}
+.brand-slot{flex:none;}
+.navlinks{display:flex;flex:1;align-items:center;justify-content:center;gap:clamp(20px,2.6vw,38px);}
+.navlinks a{color:#fff;text-decoration:none;font-family:var(--font-heading);font-weight:600;font-size:16.5px;text-transform:uppercase;letter-spacing:.09em;}
+.navlinks a:hover{color:var(--color-accent-400,#8ec96a);}
+.navlinks a.active{color:var(--green);}
+.nav-tools{display:flex;align-items:center;gap:16px;}
+.nav-phone{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-weight:600;font-size:18px;color:#fff;text-decoration:none;white-space:nowrap;}
+.nav-phone:hover{color:var(--color-accent-400,#8ec96a);}
+.btn-quote{white-space:nowrap;background:var(--green-700);border-color:var(--green-700);color:#fff;}
+.btn-quote:hover{background:var(--green-900);border-color:var(--green-900);}
+
+.blog-hero{background:var(--green-900);color:#fff;padding:clamp(48px,7vw,90px) 0 clamp(40px,5vw,64px);}
+.blog-hero .kicker{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#bfe6a6;margin:0 0 16px;}
+.blog-hero .kicker::before{content:"";width:34px;height:3px;background:var(--green);}
+.blog-hero h1{font-family:var(--font-heading);font-weight:600;text-transform:uppercase;letter-spacing:.005em;line-height:1.02;margin:0;font-size:clamp(36px,5.5vw,68px);}
+.blog-hero p{font-size:clamp(16px,1.3vw,19px);line-height:1.55;color:rgba(255,255,255,.82);max-width:56ch;margin:20px 0 0;}
+
+.filterbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:26px 0 4px;}
+.chip{font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+  padding:9px 16px;border:1px solid var(--color-divider);background:transparent;color:var(--color-text);cursor:pointer;transition:all .15s ease;}
+.chip:hover{border-color:var(--green);color:var(--green-700);}
+.chip.on{background:var(--green-700);border-color:var(--green-700);color:#fff;}
+.chip.arch{border-color:var(--green-700);color:var(--green-700);}
+.chip.arch:hover{background:var(--green-700);color:#fff;}
+
+.list-sec{padding:34px 0 clamp(56px,7vw,96px);}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,32px);}
+@media (max-width:900px){.posts{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.posts{grid-template-columns:1fr;}}
+.post{display:flex;flex-direction:column;border:1px solid var(--color-divider);text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease;}
+.post:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.post-fig{margin:0;aspect-ratio:16/10;overflow:hidden;}
+.post-fig img{width:100%;height:100%;object-fit:cover;display:block;}
+.post-ph{width:100%;height:100%;background:#dfe4d8;display:flex;align-items:center;justify-content:center;color:#8a9182;font-family:var(--font-heading);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px;}
+.post-body{padding:20px 20px 24px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.post .pk{font-family:var(--font-heading);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--green-700);}
+.post h3{margin:0;font-family:var(--font-heading);font-weight:600;font-size:19px;line-height:1.15;text-transform:uppercase;letter-spacing:.005em;}
+.post p{margin:0;font-size:14px;line-height:1.5;color:color-mix(in srgb,var(--color-text) 72%,transparent);}
+.post .meta{margin-top:auto;padding-top:6px;font-size:12.5px;color:color-mix(in srgb,var(--color-text) 55%,transparent);letter-spacing:.02em;}
+.empty{padding:70px 20px;text-align:center;color:#8a9182;font-size:16px;line-height:1.6;}
+
+.foot{background:#000;color:#d8dadd;padding:clamp(48px,6vw,76px) 0 30px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;}
+.foot h4{font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#aeb3b8;margin:0 0 16px;}
+.foot a{display:block;color:#cfd2d6;text-decoration:none;font-size:14.5px;padding:5px 0;}
+.foot a:hover{color:#fff;}
+.foot p{font-size:14px;line-height:1.6;color:#b3b7bc;margin:0;}
+.foot-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#9a9ea3;letter-spacing:.02em;}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr;}}
+</style>
+<script src="image-slot.js"></script>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var h = a.getAttribute('href');
+    if(!h || h.indexOf('.dc.html') < 0) return;
+    if(/^https?:|^\/\//.test(h)) return;
+    var qs = location.search || '';
+    if(!qs || h.indexOf('?') >= 0) return;
+    var hash = '', base = h, hi = h.indexOf('#');
+    if(hi >= 0){ base = h.slice(0, hi); hash = h.slice(hi); }
+    e.preventDefault();
+    location.href = base + qs + hash;
+  }, true);
+})();
+</script>
+</helmet>
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-bg-color="#f2f2f3">
+    <rect width="100" height="100" fill="#f2f2f3"></rect>
+    <text x="50" y="52" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="30" letter-spacing="1" text-anchor="middle" fill="#64aa44">BRL</text>
+    <text x="50" y="66" font-family="Barlow, sans-serif" font-size="8" letter-spacing="2" text-anchor="middle" fill="#3f6f2b">JOURNAL</text>
+  </svg>
+</template>
+<div class="site">
+  <nav class="site-nav">
+    <image-slot id="logo-blog" class="brand-slot" style="width:115px;height:53px;flex:none" shape="rect" fit="contain" src="assets/brl-logo-nofine.webp" placeholder="Drop logo" role="img" aria-label="BRL Contracting logo"></image-slot>
+    <div class="navlinks">
+      <a href="index.dc.html">Home</a>
+      <a href="about.dc.html">About</a>
+      <a href="services.dc.html">Services</a>
+      <a href="projects.dc.html">Projects</a>
+      <a href="faq.dc.html">FAQ</a>
+      <a href="blog.dc.html" class="active">Blog</a>
+      <a href="contact.dc.html">Contact</a>
+    </div>
+    <div class="nav-tools">
+      <a class="nav-phone" href="tel:+61395450955">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        (03) 9545 0955
+      </a>
+      <a href="request-a-quote.dc.html" class="btn btn-quote">Request a quote</a>
+    </div>
+  </nav>
+
+  <header class="blog-hero" style="background-color: #2B540C">
+    <div class="wrap">
+      <span class="kicker">The BRL journal</span>
+      <h1>{{ heroTitle }}</h1>
+      <p>{{ heroSub }}</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="filterbar">
+      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+        <button class="chip {{ c.cls }}" onClick="{{ c.onClick }}">{{ c.label }}</button>
+      </sc-for>
+      <div style="flex:1"></div>
+      <button class="chip arch" onClick="{{ onToggleArchive }}">{{ archiveLabel }}</button>
+    </div>
+  </div>
+
+  <section class="list-sec">
+    <div class="wrap">
+      <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
+        <p class="empty">Loading posts…</p>
+      </sc-if>
+      <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+        <p class="empty">{{ emptyMsg }}</p>
+      </sc-if>
+      <div class="posts">
+        <sc-for list="{{ cards }}" as="post" hint-placeholder-count="6">
+          <a class="post" href="{{ post.href }}">
+            <figure class="post-fig">
+              {{ post.coverEl }}
+              <sc-if value="{{ post.noCover }}" hint-placeholder-val="{{ true }}"><div class="post-ph">BRL Journal</div></sc-if>
+            </figure>
+            <div class="post-body">
+              <span class="pk">{{ post.category }}</span>
+              <h3>{{ post.title }}</h3>
+              <p>{{ post.excerpt }}</p>
+              <span class="meta">{{ post.date }}</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <img src="assets/brl-logo-full.webp" alt="BRL Contracting logo" style="width:190px;height:auto;aspect-ratio:1307/671;flex:none;display:block">
+          <p style="margin-top:18px;max-width:36ch;">Quality commercial and shopfitting solutions across Melbourne since 2005. Design, construct, joinery and maintenance under one roof.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="about.dc.html">About us</a>
+          <a href="services.dc.html">Services</a>
+          <a href="projects.dc.html">Projects</a>
+          <a href="faq.dc.html">FAQ</a>
+          <a href="blog.dc.html">Blog</a>
+          <a href="contact.dc.html">Contact</a>
+        </div>
+        <div>
+          <h4>Get in touch</h4>
+          <a href="tel:+61395450955">(03) 9545 0955</a>
+          <a href="request-a-quote.dc.html">Request a quote</a>
+          <a href="https://www.facebook.com/brlcontracting.com.au" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.linkedin.com/company/brl-contracting" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <span>© {{ year }} BRL Contracting Pty Ltd. All rights reserved.</span>
+        <span>6–8 Crawford Street, Braeside VIC 3195</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { posts: null, cat: 'All', archived: false };
+
+  componentDidMount(){
+    fetch('posts.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => this.setState({ posts: Array.isArray(d) ? d : [] }))
+      .catch(() => this.setState({ posts: this.sample() }));
+  }
+
+  sample(){
+    return [
+      { id:'in-house-joinery', title:'Why in-house joinery delivers better quality, speed & cost control', category:'Joinery', date:'May 14, 2026', excerpt:'What owning our factory means for the fit-outs we deliver — and for your program.', status:'published', blocks:[] },
+      { id:'retail-fitout-timeline', title:'Planning a retail fit-out: the timeline most owners underestimate', category:'Shopfitting', date:'Apr 2, 2026', excerpt:'The realistic milestones behind a smooth retail fit-out, from design to trading.', status:'published', blocks:[] },
+      { id:'dispensary-workflow', title:'Why your dispensary workflow slows down 12 months after handover', category:'Pharmacy', date:'Mar 18, 2026', excerpt:'The design decisions that quietly cost pharmacies time — and how to get them right up front.', status:'published', blocks:[] },
+      { id:'shopfront-first-impression', title:'Your shop front is your first salesperson — make it count', category:'Shopfitting', date:'Feb 26, 2026', excerpt:'What a well-built Melbourne shop front does for foot traffic, and where owners cut the wrong corners.', status:'published', blocks:[] },
+      { id:'commercial-fitout-budget', title:'Where commercial fit-out budgets really go — and where to save', category:'Commercial', date:'Feb 9, 2026', excerpt:'A plain-language breakdown of total fit-out costs so you can plan with confidence.', status:'published', blocks:[] },
+      { id:'design-and-construct', title:'Design & construct vs. traditional tender: which suits your fit-out?', category:'Commercial', date:'Jan 22, 2026', excerpt:'How a single accountable team changes the program, the price and the risk on your project.', status:'published', blocks:[] },
+      { id:'trading-while-fitting-out', title:'Fitting out while you trade: staging works to protect revenue', category:'Shopfitting', date:'Jan 8, 2026', excerpt:'After-hours and staged works that keep the doors open while the fit-out progresses.', status:'published', blocks:[] },
+      { id:'maintenance-that-pays', title:'The maintenance schedule that keeps a fit-out looking new', category:'Maintenance', date:'Dec 11, 2025', excerpt:'Small, planned upkeep that stops a retail space from ageing before its time.', status:'published', blocks:[] },
+      { id:'choosing-a-shopfitter', title:'Choosing a shopfitter in Melbourne: questions worth asking', category:'Shopfitting', date:'Nov 27, 2025', excerpt:'The checks that separate a reliable fit-out partner from a costly mistake.', status:'published', blocks:[] }
+    ];
+  }
+
+  cover(p){
+    const img = (p.blocks || []).find(b => b.type === 'image' && (b.src || '').trim());
+    return img ? img.src : '';
+  }
+
+  renderVals(){
+    const { posts, cat, archived } = this.state;
+    const loading = posts === null;
+    const all = posts || [];
+    const wantStatus = archived ? 'archived' : 'published';
+    let list = all.filter(p => p.status === wantStatus);
+    if (cat !== 'All') list = list.filter(p => p.category === cat);
+    list = list.slice().reverse();
+
+    const cards = list.map(p => {
+      const cv = this.cover(p);
+      return {
+        title: p.title || 'Untitled', category: p.category, excerpt: p.excerpt, date: p.date,
+        href: 'blog-post.dc.html?id=' + encodeURIComponent(p.id),
+        coverEl: cv ? React.createElement('img', { src: cv, alt: '' }) : null,
+        noCover: !cv
+      };
+    });
+
+    const cats = ['All','Shopfitting','Pharmacy','Joinery','Commercial','Maintenance'];
+    const chips = cats.map(c => ({ label: c, cls: c === cat ? 'on' : '', onClick: () => this.setState({ cat: c }) }));
+
+    return {
+      cards, chips, loading,
+      empty: !loading && cards.length === 0,
+      emptyMsg: archived ? 'No archived posts yet.' : 'No posts published yet. Add one in the Blog Manager, then upload posts.json.',
+      onToggleArchive: () => this.setState({ archived: !archived, cat: 'All' }),
+      archiveLabel: archived ? '← Latest posts' : 'View archive',
+      heroTitle: archived ? 'Journal archive' : 'Insights from the workshop',
+      heroSub: archived
+        ? 'Earlier articles from the BRL team, kept here for reference.'
+        : 'Fit-out insights, project stories and practical advice from our team — retail, hospitality, pharmacy and commercial shopfitting across Victoria and interstate.',
+      year: new Date().getFullYear()
+    };
+  }
+}
+</script>
+</body>
+</html>

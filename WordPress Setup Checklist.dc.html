@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+doc-page:not(:defined){visibility:hidden;}
+:root{--green:#64aa44;--green-700:#3f6f2b;--green-900:#21390f;--ink:#1d1f20;--muted:#6b6f66;--line:#d8dcd2;--paper:#f4f6f1;}
+doc-page{--fh:'Barlow Condensed',sans-serif;--fb:'Barlow',system-ui,sans-serif;}
+.doc{font-family:var(--fb);color:var(--ink);line-height:1.55;}
+.cover{background:var(--green-900);color:#fff;margin:-0.75in -0.75in 30px;padding:44px 0.75in 38px;}
+.cover .brand{font-family:var(--fh);font-weight:700;letter-spacing:.04em;font-size:15px;text-transform:uppercase;color:#bfe6a6;margin:0 0 18px;}
+.cover h1{font-family:var(--fh);font-weight:600;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;font-size:40px;margin:0;}
+.cover p{color:rgba(255,255,255,.85);font-size:15px;margin:14px 0 0;max-width:52ch;}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px;font-family:var(--fh);font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#8ec96a;}
+.lead{font-size:15.5px;color:var(--muted);max-width:66ch;margin:0 0 8px;}
+h2{font-family:var(--fh);font-weight:600;text-transform:uppercase;letter-spacing:.01em;font-size:24px;margin:34px 0 4px;padding-top:16px;border-top:2px solid var(--green);display:flex;align-items:center;gap:12px;}
+h2 .st{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;background:var(--green-700);color:#fff;font-size:15px;border-radius:2px;flex:none;}
+h3{font-family:var(--fh);font-weight:600;font-size:17px;letter-spacing:.01em;margin:20px 0 8px;}
+p{margin:0 0 12px;}
+.rec{background:var(--paper);border-left:3px solid var(--green);padding:12px 16px;margin:12px 0;font-size:14.5px;}
+.rec b{font-family:var(--fh);font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--green-700);font-size:12.5px;display:block;margin-bottom:3px;}
+ul.check{list-style:none;margin:8px 0 14px;padding:0;}
+ul.check li{position:relative;padding:7px 0 7px 34px;border-bottom:1px solid var(--line);font-size:14.5px;break-inside:avoid;}
+ul.check li:last-child{border-bottom:0;}
+ul.check li::before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;border:1.5px solid var(--green-700);border-radius:2px;}
+ul.check li b{font-weight:600;}
+ul.check li code,p code,td code{font-family:'Barlow Condensed',monospace;background:#eef2e9;color:var(--green-900);padding:1px 6px;border-radius:2px;font-size:13.5px;}
+.sub{list-style:none;margin:6px 0 0;padding:0;}
+.sub li{position:relative;padding:3px 0 3px 16px;font-size:13.5px;color:var(--muted);border:0;}
+.sub li::before{content:"–";position:absolute;left:0;top:3px;color:var(--green-700);border:0;width:auto;height:auto;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:14px;}
+th,td{text-align:left;padding:9px 12px;border:1px solid var(--line);vertical-align:top;}
+th{font-family:var(--fh);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:12.5px;background:var(--paper);}
+.note{font-size:13px;color:var(--muted);font-style:italic;margin:4px 0 0;}
+.foot-tip{margin-top:30px;background:var(--green-900);color:#fff;padding:20px 22px;border-radius:2px;break-inside:avoid;}
+.foot-tip b{font-family:var(--fh);font-weight:600;text-transform:uppercase;letter-spacing:.02em;font-size:16px;}
+.foot-tip p{color:rgba(255,255,255,.85);font-size:14px;margin:6px 0 0;}
+a{color:var(--green-700);}
+</style>
+<script src="./doc-page.js"></script>
+</helmet>
+<doc-page margin="0.75in">
+<div class="doc">
+
+  <div class="cover">
+    <p class="brand">BRL Contracting · Website</p>
+    <h1>WordPress Setup Checklist</h1>
+    <p>A no-code path to managing this site in WordPress — blog first, then the rest. Follow top to bottom; tick each box as you go.</p>
+    <div class="meta">
+      <span>Self-hosted WordPress.org</span>
+      <span>Block editor</span>
+      <span>Plugin-based · no theme code</span>
+    </div>
+  </div>
+
+  <p class="lead">You're on self-hosted WordPress.org and prefer plugins over code. This checklist gets your <b>blog</b> live and on-brand first, then adds the projects gallery, services, testimonials, home-page content and the quote form. You won't edit PHP anywhere.</p>
+
+  <h2><span class="st">1</span> Foundations — install once</h2>
+  <p>Log in at <code>yoursite.com/wp-admin</code>. These are the tools the rest of the checklist assumes.</p>
+  <div class="rec"><b>Recommended theme</b>Use <b>Kadence</b> (free). It's block-editor native, fast, and its Global Colors let you match your green exactly — no code. (Astra or GeneratePress work identically if you already have one; the steps are the same.)</div>
+  <div class="rec"><b>Recommended form plugin</b>Use <b>Fluent Forms</b> (free). It emails submissions to your inbox reliably, handles file uploads (plans/photos), and has spam protection built in.</div>
+  <ul class="check">
+    <li><b>Appearance → Themes → Add New</b> — search <b>Kadence</b>, Install, Activate.</li>
+    <li><b>Plugins → Add New</b> — install &amp; activate <b>Fluent Forms</b>.</li>
+    <li>Install &amp; activate <b>Kadence Blocks</b> (free) — adds the layout blocks used below.</li>
+    <li>Install an SMTP plugin (<b>FluentSMTP</b>, free) so form emails actually deliver, not land in spam.</li>
+  </ul>
+
+  <h2><span class="st">2</span> Brand the theme to match your design</h2>
+  <p>Set these once and every page inherits your look.</p>
+  <ul class="check">
+    <li><b>Appearance → Customize → Colors</b> — set the accent / primary to <code>#64aa44</code>, a dark shade <code>#21390f</code> for footers, and a deep green <code>#3f6f2b</code> for buttons.</li>
+    <li><b>Typography</b> — Headings: <b>Barlow Condensed</b> (600). Body: <b>Barlow</b>. Both are in Kadence's Google Fonts list.</li>
+    <li>Upload your <b>logo</b> under Customize → Site Identity; set the header background to black to match the current nav.</li>
+    <li>Build the <b>header menu</b>: Home, About, Services, Projects, Blog, Contact — plus the phone number and a green "Request a quote" button.</li>
+  </ul>
+
+  <h2><span class="st">3</span> Blog — your first priority</h2>
+  <p>This is the part you'll use most. In WordPress a blog post is native — no new files per article.</p>
+  <h3>Set it up</h3>
+  <ul class="check">
+    <li><b>Posts → Categories</b> — add: Shopfitting, Pharmacy, Joinery, Commercial, Maintenance.</li>
+    <li><b>Settings → Reading</b> — set your Posts page (Kadence starter templates include a blog layout you can point at).</li>
+    <li>In the Customizer's blog/archive settings, choose a <b>3-column grid</b> with featured image on top to mirror your design.</li>
+  </ul>
+  <h3>Publish a post (repeat for each article)</h3>
+  <ul class="check">
+    <li><b>Posts → Add New</b>.</li>
+    <li>Type the <b>title</b>, write the body using blocks (headings, lists, images, quote).</li>
+    <li>Set the <b>Featured image</b> — this becomes the card image and the article's lead photo.</li>
+    <li>Pick a <b>Category</b> in the right sidebar.</li>
+    <li><b>Publish</b>. It appears on the blog grid and gets its own article page automatically.</li>
+  </ul>
+  <p class="note">To match your green article layout closely: in Customize → Single Post, put the title over a light ground, show category + date, and constrain content width to ~760px.</p>
+
+  <h2><span class="st">4</span> Projects gallery — editable entries</h2>
+  <p>Use a reusable pattern so each project is a normal editor entry with a photo and caption.</p>
+  <ul class="check">
+    <li>Install <b>Kadence Blocks</b> Posts/Gallery block (already added in step 1) — or create a "Projects" category and treat each project as a post with a featured image.</li>
+    <li>Build a <b>Projects</b> page: add a <b>Gallery</b> or <b>Post Grid</b> block, style tiles square with a caption overlay.</li>
+    <li>Add each project by uploading a photo + short caption (title, service, location).</li>
+  </ul>
+  <div class="rec"><b>Simpler alternative</b>If you'd rather not touch a grid block, make each project a <b>Post</b> in a "Projects" category and reuse the blog grid — same publish flow you already learned.</div>
+
+  <h2><span class="st">5</span> Home, Services &amp; Testimonials content</h2>
+  <p>Build these as ordinary <b>Pages</b> with blocks. Everything is editable by clicking the text.</p>
+  <table>
+    <thead><tr><th>Section</th><th>Build with</th><th>Editable how</th></tr></thead>
+    <tbody>
+      <tr><td>Home hero + about copy</td><td>Cover block + Heading/Paragraph</td><td>Click text to edit; swap the Cover image in-place</td></tr>
+      <tr><td>Services (6 cards)</td><td>Kadence Info-Box grid</td><td>Edit each card's icon, title, text</td></tr>
+      <tr><td>Testimonials</td><td>Kadence Testimonials block</td><td>Add/edit quote + attribution per slide</td></tr>
+      <tr><td>Stats / "by the numbers"</td><td>Columns + Count-Up block</td><td>Edit the number and label</td></tr>
+    </tbody>
+  </table>
+  <ul class="check">
+    <li><b>Pages → Add New</b> for Home, Services, About, Contact.</li>
+    <li>Under <b>Settings → Reading</b>, set Home as your static front page.</li>
+    <li>Save any repeated block (e.g. a service card) as a <b>Synced Pattern</b> so edits propagate.</li>
+  </ul>
+
+  <h2><span class="st">6</span> Request-a-quote form → your inbox</h2>
+  <ul class="check">
+    <li>In <b>Fluent Forms → New Form</b>, add fields: Name, Company, Email, Phone, Service (dropdown), Site suburb, Project details (paragraph), File upload.</li>
+    <li>Mark Name, Email, Phone, Project details as <b>required</b>.</li>
+    <li><b>Settings → Email Notifications</b> — send to <code>quotes@brlcontracting.com.au</code>; set the subject and reply-to = submitter's email.</li>
+    <li>Confirm <b>FluentSMTP</b> is connected so emails deliver.</li>
+    <li>Create a <b>Request a Quote</b> page, embed the form, and point every "Request a quote" button to it.</li>
+    <li><b>Test it</b> — submit once and confirm the email arrives (check spam the first time).</li>
+  </ul>
+
+  <h2><span class="st">7</span> Go-live checks</h2>
+  <ul class="check">
+    <li>Every menu + button link works (Home, Blog, Projects, Contact, Request a quote).</li>
+    <li>Check the site on a phone — header, grids and form all stack cleanly.</li>
+    <li>Set a <b>caching</b> + <b>backup</b> plugin (LiteSpeed Cache / UpdraftPlus, both free).</li>
+    <li>Install a security basic (Wordfence free) and keep WordPress + plugins updated.</li>
+  </ul>
+
+  <div class="foot-tip">
+    <b>Handy to know</b>
+    <p>The green HTML site I built is your visual reference — keep it open beside WordPress and match section by section. If you'd rather I convert these exact pages into a ready-to-upload WordPress theme later (so it matches pixel-for-pixel with no rebuilding), just ask and I'll package it.</p>
+  </div>
+
+</div>
+</doc-page>
+</x-dc>
+</body>
+</html>

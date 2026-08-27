@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Barlow',system-ui,sans-serif;color:#1d1f20;background:#e7eae5}
+h1,h2,h3,h4{font-family:'Barlow Condensed',sans-serif;margin:0}
+input,textarea,select,button{font-family:inherit}
+textarea{resize:vertical}
+::selection{background:#c7e3b3}
+*:focus-visible{outline:2px solid #64aa44;outline-offset:2px}
+</style>
+</helmet>
+<div style="height:100vh;display:flex;flex-direction:column;overflow:hidden">
+
+  <header style="flex:none;display:flex;align-items:center;gap:16px;padding:0 22px;height:60px;background:#21390f;color:#fff">
+    <div style="display:flex;align-items:baseline;gap:10px">
+      <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;letter-spacing:.06em;color:#8ec96a">BRL</span>
+      <span style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#d9ebd0">Blog Manager</span>
+    </div>
+    <div style="flex:1"></div>
+    <button onClick="{{ onNew }}" style="height:40px;padding:0 18px;background:#64aa44;color:#fff;border:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer" style-hover="background:#4f8c34;height:40px;padding:0 18px;color:#fff;border:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer">+ New post</button>
+    <button onClick="{{ onExport }}" style="height:40px;padding:0 18px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer" style-hover="background:rgba(255,255,255,.12);height:40px;padding:0 18px;color:#fff;border:1px solid rgba(255,255,255,.4);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer">↓ Download for website</button>
+    <button onClick="{{ onHelp }}" title="How this works" style="width:40px;height:40px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;cursor:pointer" style-hover="background:rgba(255,255,255,.12);width:40px;height:40px;color:#fff;border:1px solid rgba(255,255,255,.4);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;cursor:pointer">?</button>
+  </header>
+
+  <div style="flex:1;display:flex;min-height:0">
+
+    <aside style="flex:none;width:320px;background:#fff;border-right:1px solid #d5dacf;display:flex;flex-direction:column;min-height:0">
+      <div style="flex:none;display:flex;padding:12px 12px 0;gap:4px">
+        <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="3">
+          <button onClick="{{ tab.onClick }}" style="flex:1;padding:10px 6px 12px;background:{{ tab.bg }};color:{{ tab.color }};border:none;border-bottom:2px solid {{ tab.line }};font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer">{{ tab.label }} · {{ tab.count }}</button>
+        </sc-for>
+      </div>
+
+      <div style="flex:1;overflow-y:auto;padding:10px">
+        <sc-if value="{{ listEmpty }}" hint-placeholder-val="{{ false }}">
+          <p style="padding:24px 14px;color:#8a9182;font-size:14px;line-height:1.5;text-align:center">No posts here yet. Click <b>+ New post</b> to start writing.</p>
+        </sc-if>
+        <sc-for list="{{ list }}" as="post" hint-placeholder-count="5">
+          <button data-id="{{ post.id }}" onClick="{{ onSelect }}" style="width:100%;text-align:left;display:block;padding:13px 14px;margin-bottom:8px;background:{{ post.bg }};border:1px solid {{ post.border }};border-left:3px solid {{ post.accent }};cursor:pointer">
+            <span style="display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#3f6f2b;margin-bottom:5px">{{ post.category }}</span>
+            <span style="display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;line-height:1.15;color:#1d1f20">{{ post.title }}</span>
+            <span style="display:block;margin-top:6px;font-size:12px;color:#8a9182">{{ post.date }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </aside>
+
+    <main style="flex:1;min-width:0;overflow-y:auto;background:#e7eae5">
+      <sc-if value="{{ noSelection }}" hint-placeholder-val="{{ true }}">
+        <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center;color:#7c8374">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:28px;text-transform:uppercase;letter-spacing:.02em;color:#4f5a44">Select a post, or start a new one</div>
+          <p style="max-width:44ch;margin-top:12px;font-size:15px;line-height:1.6">Write on the left, see it laid out on the right. Everything saves in this browser automatically. When you're ready to publish, click <b>Download for website</b>.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;min-height:100%">
+
+          <!-- EDITOR COLUMN -->
+          <section style="padding:26px 26px 60px;border-right:1px solid #d5dacf;background:#f4f6f1">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a9182">Editing</span>
+              <div style="flex:1"></div>
+              <button onClick="{{ onDelete }}" style="height:32px;padding:0 12px;background:transparent;color:#a23b2f;border:1px solid #d9b5b0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer" style-hover="background:#f6e7e4;height:32px;padding:0 12px;color:#a23b2f;border:1px solid #d9b5b0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer">Delete</button>
+            </div>
+
+            <label style="display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4f5a44;margin-bottom:6px">Status</label>
+            <div style="display:flex;gap:6px;margin-bottom:22px">
+              <sc-for list="{{ statusOpts }}" as="s" hint-placeholder-count="3">
+                <button data-status="{{ s.value }}" onClick="{{ onStatus }}" style="flex:1;height:38px;background:{{ s.bg }};color:{{ s.color }};border:1px solid {{ s.border }};font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer">{{ s.label }}</button>
+              </sc-for>
+            </div>
+
+            <label style="display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4f5a44;margin-bottom:6px">Title</label>
+            <input data-field="title" value="{{ cur.title }}" onInput="{{ onField }}" placeholder="e.g. Why in-house joinery delivers better quality" style="width:100%;padding:11px 12px;font-size:16px;border:1px solid #c8cec1;background:#fff;margin-bottom:18px" />
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px">
+              <div>
+                <label style="display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4f5a44;margin-bottom:6px">Category</label>
+                <select data-field="category" value="{{ cur.category }}" onChange="{{ onField }}" style="width:100%;padding:10px 12px;font-size:15px;border:1px solid #c8cec1;background:#fff">
+                  <sc-for list="{{ categories }}" as="c" hint-placeholder-count="6">
+                    <option value="{{ c }}">{{ c }}</option>
+                  </sc-for>
+                </select>
+              </div>
+              <div>
+                <label style="display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4f5a44;margin-bottom:6px">Date shown</label>
+                <input data-field="date" value="{{ cur.date }}" onInput="{{ onField }}" placeholder="e.g. May 14, 2026" style="width:100%;padding:10px 12px;font-size:15px;border:1px solid #c8cec1;background:#fff" />
+              </div>
+            </div>
+
+            <label style="display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4f5a44;margin-bottom:6px">Card summary <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#9aa08f">(shown on the blog list)</span></label>
+            <textarea data-field="excerpt" value="{{ cur.excerpt }}" onInput="{{ onField }}" rows="2" placeholder="One or two sentences that appear on the blog card." style="width:100%;padding:11px 12px;font-size:15px;line-height:1.5;border:1px solid #c8cec1;background:#fff;margin-bottom:22px"></textarea>
+
+            <div style="height:1px;background:#d5dacf;margin:0 0 22px"></div>
+
+            <label style="display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4f5a44;margin-bottom:12px">Article content</label>
+
+            <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="3">
+              <div style="border:1px solid #d5dacf;background:#fff;margin-bottom:12px">
+                <div style="display:flex;align-items:center;gap:6px;padding:7px 8px;background:#eef1ea;border-bottom:1px solid #d5dacf">
+                  <select data-idx="{{ b.i }}" value="{{ b.type }}" onChange="{{ onBlockType }}" style="padding:5px 8px;font-size:13px;font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.03em;text-transform:uppercase;border:1px solid #c8cec1;background:#fff">
+                    <option value="p">Paragraph</option>
+                    <option value="h2">Heading</option>
+                    <option value="h3">Sub-heading</option>
+                    <option value="pull">Quote</option>
+                    <option value="list">Bullet list</option>
+                    <option value="image">Photo</option>
+                  </select>
+                  <div style="flex:1"></div>
+                  <button data-idx="{{ b.i }}" data-dir="-1" onClick="{{ onMove }}" title="Move up" style="width:28px;height:28px;border:1px solid #c8cec1;background:#fff;cursor:pointer;font-size:13px">↑</button>
+                  <button data-idx="{{ b.i }}" data-dir="1" onClick="{{ onMove }}" title="Move down" style="width:28px;height:28px;border:1px solid #c8cec1;background:#fff;cursor:pointer;font-size:13px">↓</button>
+                  <button data-idx="{{ b.i }}" onClick="{{ onRemoveBlock }}" title="Remove" style="width:28px;height:28px;border:1px solid #d9b5b0;color:#a23b2f;background:#fff;cursor:pointer;font-size:15px">×</button>
+                </div>
+                <div style="padding:8px">
+                  <sc-if value="{{ b.isImage }}" hint-placeholder-val="{{ false }}">
+                    {{ b.imgEl }}
+                    <label style="display:block;margin-bottom:8px;cursor:pointer">
+                      <input type="file" accept="image/*" data-idx="{{ b.i }}" onChange="{{ onFile }}" style="display:none" />
+                      <sc-if value="{{ b.noSrc }}" hint-placeholder-val="{{ true }}">
+                        <span style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 14px;border:1px dashed #9aa88a;background:#f4f6f1;text-align:center;color:#3f6f2b" style-hover="display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 14px;border:1px dashed #64aa44;background:#eef4e7;text-align:center;color:#3f6f2b">
+                          <span style="font-size:22px">🖼</span>
+                          <span style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase">Click to upload a photo</span>
+                          <span style="font-size:12px;color:#8a9182">from your computer — or paste a link below</span>
+                        </span>
+                      </sc-if>
+                      <sc-if value="{{ b.hasSrcFlag }}" hint-placeholder-val="{{ false }}">
+                        <span style="display:inline-block;padding:8px 14px;border:1px solid #9aa88a;background:#fff;color:#3f6f2b;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase">↻ Replace photo</span>
+                      </sc-if>
+                    </label>
+                    <sc-if value="{{ b.hasSrcFlag }}" hint-placeholder-val="{{ false }}">
+                      <button data-idx="{{ b.i }}" onClick="{{ onCropOpen }}" style="width:100%;height:34px;margin-bottom:8px;background:#fff;border:1px solid #9aa88a;color:#3f6f2b;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer" style-hover="width:100%;height:34px;margin-bottom:8px;background:#eef4e7;border:1px solid #64aa44;color:#3f6f2b;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer">✂ Crop photo</button>
+                    </sc-if>
+                    <input data-idx="{{ b.i }}" data-key="src" value="{{ b.srcField }}" onInput="{{ onBlock }}" placeholder="…or paste an image link / file name" style="width:100%;padding:9px 10px;font-size:14px;border:1px solid #c8cec1;background:#fff;margin-bottom:6px" />
+                    <input data-idx="{{ b.i }}" data-key="text" value="{{ b.text }}" onInput="{{ onBlock }}" placeholder="Optional caption for this photo" style="width:100%;padding:9px 10px;font-size:14px;border:1px solid #c8cec1;background:#fff" />
+                  </sc-if>
+                  <sc-if value="{{ b.isText }}" hint-placeholder-val="{{ true }}">
+                    <div style="display:flex;gap:4px;margin-bottom:6px">
+                      <button data-idx="{{ b.i }}" data-fmt="bold" onClick="{{ onFmt }}" title="Bold" style="width:30px;height:28px;border:1px solid #c8cec1;background:#fff;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px" style-hover="width:30px;height:28px;border:1px solid #64aa44;background:#eef4e7;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px">B</button>
+                      <button data-idx="{{ b.i }}" data-fmt="italic" onClick="{{ onFmt }}" title="Italic" style="width:30px;height:28px;border:1px solid #c8cec1;background:#fff;cursor:pointer;font-family:Georgia,serif;font-style:italic;font-size:14px" style-hover="width:30px;height:28px;border:1px solid #64aa44;background:#eef4e7;cursor:pointer;font-family:Georgia,serif;font-style:italic;font-size:14px">I</button>
+                      <button data-idx="{{ b.i }}" data-fmt="underline" onClick="{{ onFmt }}" title="Underline" style="width:30px;height:28px;border:1px solid #c8cec1;background:#fff;cursor:pointer;font-size:14px;text-decoration:underline" style-hover="width:30px;height:28px;border:1px solid #64aa44;background:#eef4e7;cursor:pointer;font-size:14px;text-decoration:underline">U</button>
+                      <button data-idx="{{ b.i }}" data-fmt="link" onClick="{{ onFmt }}" title="Add link" style="width:34px;height:28px;border:1px solid #c8cec1;background:#fff;cursor:pointer;font-size:13px" style-hover="width:34px;height:28px;border:1px solid #64aa44;background:#eef4e7;cursor:pointer;font-size:13px">🔗</button>
+                    </div>
+                    <textarea data-idx="{{ b.i }}" data-key="text" value="{{ b.text }}" onInput="{{ onBlock }}" rows="{{ b.rows }}" placeholder="{{ b.ph }}" style="width:100%;padding:10px 11px;font-size:15px;line-height:1.6;border:1px solid #c8cec1;background:#fff"></textarea>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-for>
+
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+              <sc-for list="{{ addBtns }}" as="a" hint-placeholder-count="6">
+                <button data-type="{{ a.type }}" onClick="{{ onAddBlock }}" style="height:34px;padding:0 12px;background:#fff;border:1px dashed #9aa88a;color:#3f6f2b;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer" style-hover="background:#eef4e7;height:34px;padding:0 12px;border:1px dashed #64aa44;color:#3f6f2b;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer">+ {{ a.label }}</button>
+              </sc-for>
+            </div>
+          </section>
+
+          <!-- PREVIEW COLUMN -->
+          <section style="background:#fff;padding:0 0 60px;min-width:0">
+            <div style="position:sticky;top:0;z-index:5;background:#21390f;color:#d9ebd0;padding:9px 22px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Live preview — how the post will look</div>
+            <article style="max-width:640px;margin:0 auto;padding:34px 26px 0">
+              <span style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#3f6f2b;padding:6px 12px;display:inline-block">{{ cur.category }}</span>
+              <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.005em;line-height:1.04;margin:16px 0 0;font-size:clamp(28px,3.4vw,42px)">{{ pvTitle }}</h1>
+              <div style="display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:#7c8374">
+                <span style="width:36px;height:36px;border-radius:50%;background:#3f6f2b;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px">BRL</span>
+                <b style="font-family:'Barlow Condensed',sans-serif;font-weight:600;color:#1d1f20;font-size:15px">BRL Contracting Team</b>
+                <span style="width:4px;height:4px;border-radius:50%;background:#b6bdac"></span>
+                <span>{{ pvDate }}</span>
+              </div>
+              <div style="margin-top:28px">
+                <sc-for list="{{ preview }}" as="blk" hint-placeholder-count="4">
+                  <sc-if value="{{ blk.isP }}" hint-placeholder-val="{{ true }}"><p style="font-size:17px;line-height:1.7;color:#2c2f2b;margin:0 0 20px">{{ blk.htmlEl }}</p></sc-if>
+                  <sc-if value="{{ blk.isH2 }}" hint-placeholder-val="{{ false }}"><h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.01em;font-size:26px;margin:34px 0 12px">{{ blk.htmlEl }}</h2></sc-if>
+                  <sc-if value="{{ blk.isH3 }}" hint-placeholder-val="{{ false }}"><h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:23px;margin:26px 0 10px">{{ blk.htmlEl }}</h3></sc-if>
+                  <sc-if value="{{ blk.isPull }}" hint-placeholder-val="{{ false }}"><div style="border-left:3px solid #64aa44;padding:4px 0 4px 20px;margin:26px 0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:23px;line-height:1.3;text-transform:uppercase;color:#21390f">{{ blk.htmlEl }}</div></sc-if>
+                  <sc-if value="{{ blk.isList }}" hint-placeholder-val="{{ false }}">
+                    <ul style="margin:0 0 20px;padding-left:22px">
+                      <sc-for list="{{ blk.items }}" as="it" hint-placeholder-count="3"><li style="font-size:17px;line-height:1.6;margin-bottom:8px;color:#2c2f2b">{{ it.el }}</li></sc-for>
+                    </ul>
+                  </sc-if>
+                  <sc-if value="{{ blk.isImage }}" hint-placeholder-val="{{ false }}">
+                    <figure style="margin:26px 0">
+                      {{ blk.imgEl }}
+                      <sc-if value="{{ blk.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:16/9;background:#dfe4d8;border:1px solid #cdd4c4;display:flex;align-items:center;justify-content:center;color:#8a9182;font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px">Photo placeholder</div></sc-if>
+                      <sc-if value="{{ blk.hasCaption }}" hint-placeholder-val="{{ false }}"><figcaption style="font-size:13px;color:#8a9182;margin-top:9px">{{ blk.text }}</figcaption></sc-if>
+                    </figure>
+                  </sc-if>
+                </sc-for>
+              </div>
+            </article>
+          </section>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+
+  <!-- LINK MODAL -->
+  <sc-if value="{{ linkOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ onLinkCancel }}" style="position:fixed;inset:0;background:rgba(20,28,12,.55);display:flex;align-items:center;justify-content:center;z-index:130;padding:24px">
+      <div onClick="{{ stop }}" style="background:#fff;border-top:4px solid #64aa44;padding:22px 24px 24px;width:min(460px,100%)">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:21px;text-transform:uppercase;letter-spacing:.02em;color:#21390f;margin-bottom:6px">Add link</h2>
+        <p style="font-size:14px;color:#7c8374;margin:0 0 14px">Linking: <b style="color:#3a3f36">{{ linkText }}</b></p>
+        <input value="{{ linkUrl }}" onInput="{{ onLinkUrl }}" placeholder="https://example.com" autofocus style="width:100%;padding:11px 12px;font-size:15px;border:1px solid #c8cec1;background:#fff" />
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+          <button onClick="{{ onLinkCancel }}" style="height:40px;padding:0 18px;background:#eef1ea;color:#3a3f36;border:1px solid #c8cec1;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer">Cancel</button>
+          <button onClick="{{ onLinkInsert }}" style="height:40px;padding:0 20px;background:#64aa44;color:#fff;border:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer">Insert link</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- CROP MODAL -->
+  <sc-if value="{{ cropOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(20,28,12,.6);display:flex;align-items:center;justify-content:center;z-index:120;padding:24px">
+      <div style="background:#fff;border-top:4px solid #64aa44;padding:20px 22px 22px;width:min(660px,100%)">
+        <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.02em;color:#21390f;margin-bottom:14px">Crop photo</h2>
+        <div style="display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap">
+          <sc-for list="{{ cropAspects }}" as="a" hint-placeholder-count="5">
+            <button data-ratio="{{ a.value }}" onClick="{{ onCropAspect }}" style="height:32px;padding:0 14px;background:{{ a.bg }};color:{{ a.color }};border:1px solid #c8cec1;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer">{{ a.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display:flex;justify-content:center;background:#2a2f26;padding:16px">
+          <div style="position:relative;width:{{ cropW }}px;height:{{ cropH }}px;touch-action:none;user-select:none">
+            {{ cropImgEl }}
+            <div onPointerDown="{{ onBoxDown }}" style="position:absolute;left:{{ boxX }}px;top:{{ boxY }}px;width:{{ boxW }}px;height:{{ boxH }}px;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.5);cursor:move;box-sizing:border-box">
+              <div onPointerDown="{{ onHandleDown }}" style="position:absolute;right:-8px;bottom:-8px;width:16px;height:16px;background:#64aa44;border:2px solid #fff;cursor:nwse-resize"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+          <button onClick="{{ onCropCancel }}" style="height:40px;padding:0 18px;background:#eef1ea;color:#3a3f36;border:1px solid #c8cec1;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer">Cancel</button>
+          <button onClick="{{ onCropApply }}" style="height:40px;padding:0 20px;background:#64aa44;color:#fff;border:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer">Apply crop</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- MODAL -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ onCloseModal }}" style="position:fixed;inset:0;background:rgba(20,28,12,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:24px">
+      <div onClick="{{ stop }}" style="width:min(680px,100%);max-height:86vh;overflow-y:auto;background:#fff;border-top:4px solid #64aa44">
+        <div style="padding:22px 26px 24px">
+          <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:24px;text-transform:uppercase;letter-spacing:.02em;color:#21390f;margin-bottom:14px">{{ modalTitle }}</h2>
+          <sc-if value="{{ isExport }}" hint-placeholder-val="{{ false }}">
+            <p style="font-size:15px;line-height:1.65;color:#3a3f36;margin:0">Upload this one file — <b>posts.json</b> — to your GitHub repo to publish. Your blog list and archive rebuild from it automatically.</p>
+          </sc-if>
+          <sc-if value="{{ isHelp }}" hint-placeholder-val="{{ true }}">
+            <p style="font-size:15px;line-height:1.65;color:#3a3f36;margin:0 0 12px">Write your posts here — everything saves in this browser automatically.</p>
+            <ol style="margin:0;padding-left:20px;line-height:1.75;font-size:15px;color:#3a3f36">
+              <li><b>New post</b> → fill in the title, category and content on the left.</li>
+              <li>Add <b>paragraphs, headings, quotes, lists and photo spots</b> in any order.</li>
+              <li>Set the <b>status</b>: Draft while writing, Publish when it goes live, Archive when it's old.</li>
+              <li>When ready, click <b>Download for website</b> to get one <code>posts.json</code> file.</li>
+              <li>Upload that one file to your GitHub repo — your blog and archive update themselves.</li>
+            </ol>
+          </sc-if>
+          <sc-if value="{{ isExport }}" hint-placeholder-val="{{ false }}">
+            <textarea readonly style="width:100%;height:180px;margin-top:16px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.5;border:1px solid #c8cec1;background:#f4f6f1;color:#2c2f2b">{{ exportText }}</textarea>
+            <div style="display:flex;gap:10px;margin-top:14px">
+              <button onClick="{{ onDownload }}" style="height:42px;padding:0 20px;background:#64aa44;color:#fff;border:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer">↓ Download posts.json</button>
+              <button onClick="{{ onCopy }}" style="height:42px;padding:0 20px;background:#fff;color:#3f6f2b;border:1px solid #9aa88a;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer">{{ copyLabel }}</button>
+            </div>
+          </sc-if>
+          <div style="text-align:right;margin-top:18px">
+            <button onClick="{{ onCloseModal }}" style="height:38px;padding:0 18px;background:#eef1ea;color:#3a3f36;border:1px solid #c8cec1;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    const KEY = 'brl_blog_posts_v1';
+    let posts = [];
+    try { posts = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { posts = []; }
+    if (!Array.isArray(posts) || posts.length === 0) posts = this.seed();
+    this.KEY = KEY;
+    this.state = { posts, selectedId: posts[0] ? posts[0].id : null, tab: 'all', modal: null, copyLabel: 'Copy to clipboard' };
+  }
+
+  seed(){
+    return [{
+      id: 'in-house-joinery',
+      title: 'Why in-house joinery delivers better quality, speed & cost control',
+      category: 'Joinery',
+      date: 'May 14, 2026',
+      excerpt: "What owning our factory means for the fit-outs we deliver — and for your program.",
+      status: 'published',
+      blocks: [
+        { type: 'p', text: 'When a shopfitting project runs late or over budget, the cause is often the same: too many separate suppliers, each waiting on the one before. Owning our own joinery factory removes that friction.' },
+        { type: 'h2', text: 'One team, one program' },
+        { type: 'p', text: 'Because our joinery is made on our own floor in Braeside, the people building your cabinetry are part of the same team managing your site.' },
+        { type: 'pull', text: 'Controlling manufacture ourselves means tighter timelines and a more consistent finish, every time.' },
+        { type: 'image', text: 'Custom joinery produced in our 1300m² Braeside factory.' },
+        { type: 'list', text: 'Finishes matched to your brand and inspected in-house\nCustom cabinetry engineered for the space\nRepairs and variations turned around fast' }
+      ]
+    }];
+  }
+
+  save(posts){ try { localStorage.setItem(this.KEY, JSON.stringify(posts)); } catch(e){} }
+  setPosts(updater){
+    this.setState(s => { const posts = updater(s.posts); this.save(posts); return { posts }; });
+  }
+  slug(t){ return (t||'post').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50) || 'post'; }
+
+  cur(){ return this.state.posts.find(p => p.id === this.state.selectedId) || null; }
+  updateCur(patch){ this.setPosts(posts => posts.map(p => p.id === this.state.selectedId ? { ...p, ...patch } : p)); }
+
+  onNew = () => {
+    const id = 'post-' + Date.now().toString(36);
+    const post = { id, title: '', category: 'Shopfitting', date: this.today(), excerpt: '', status: 'draft', blocks: [{ type: 'p', text: '' }] };
+    this.setPosts(posts => [post, ...posts]);
+    this.setState({ selectedId: id, tab: 'all' });
+  };
+  today(){ const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const d=new Date(); return m[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(); }
+
+  onSelect = (e) => { const id = e.currentTarget.dataset.id; this.setState({ selectedId: id }); };
+  onField = (e) => { this.updateCur({ [e.target.dataset.field]: e.target.value }); };
+  onStatus = (e) => { this.updateCur({ status: e.currentTarget.dataset.status }); };
+  onDelete = () => {
+    if (!window.confirm('Delete this post? This cannot be undone.')) return;
+    const rest = this.state.posts.filter(p => p.id !== this.state.selectedId);
+    this.save(rest);
+    this.setState({ posts: rest, selectedId: rest[0] ? rest[0].id : null });
+  };
+
+  onAddBlock = (e) => {
+    const type = e.currentTarget.dataset.type;
+    this.updateCur({ blocks: [ ...(this.cur().blocks||[]), { type, text: '' } ] });
+  };
+  onBlock = (e) => {
+    const i = +e.target.dataset.idx, key = e.target.dataset.key, v = e.target.value;
+    const blocks = this.cur().blocks.map((b,idx) => idx===i ? { ...b, [key]: v } : b);
+    this.updateCur({ blocks });
+  };
+  fmtHtml(str){
+    let h = (str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    h = h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener" style="color:#3f6f2b">$1</a>');
+    h = h.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+    h = h.replace(/\+\+([^+]+)\+\+/g,'<u>$1</u>');
+    h = h.replace(/\*([^*\n]+)\*/g,'<em>$1</em>');
+    h = h.replace(/\n/g,'<br>');
+    return h;
+  }
+  fmtEl(str){ return React.createElement('span',{dangerouslySetInnerHTML:{__html:this.fmtHtml(str)}}); }
+  onFmt = (e) => {
+    const i = +e.currentTarget.dataset.idx, fmt = e.currentTarget.dataset.fmt;
+    const ta = document.querySelector('textarea[data-idx="'+i+'"][data-key="text"]');
+    if (!ta) return;
+    const s = ta.selectionStart, en = ta.selectionEnd, val = ta.value;
+    const sel = val.slice(s,en) || 'text';
+    if (fmt==='link'){
+      this.setState({ linkModal: { idx:i, s, en, sel, url:'https://' } });
+      return;
+    }
+    const m = { bold:'**', italic:'*', underline:'++' }[fmt];
+    const next = val.slice(0,s) + m + sel + m + val.slice(en);
+    const blocks = this.cur().blocks.map((b,idx)=> idx===i ? { ...b, text: next } : b);
+    this.updateCur({ blocks });
+    setTimeout(()=>{ try { ta.focus(); ta.selectionStart = s+m.length; ta.selectionEnd = en+m.length; } catch(e){} },0);
+  };
+  onLinkUrl = (e) => { const v=e.target.value; this.setState(st => ({ linkModal: { ...st.linkModal, url:v } })); };
+  onLinkInsert = () => {
+    const lm = this.state.linkModal; if (!lm) return;
+    let url = (lm.url||'').trim();
+    if (!url || url==='https://'){ return; }
+    if (!/^(https?:|mailto:|tel:|\/|#)/.test(url)) url = 'https://' + url;
+    const val = (this.cur().blocks[lm.idx].text)||'';
+    const next = val.slice(0,lm.s) + '[' + (lm.sel||'text') + '](' + url + ')' + val.slice(lm.en);
+    const blocks = this.cur().blocks.map((b,idx)=> idx===lm.idx ? { ...b, text: next } : b);
+    this.updateCur({ blocks });
+    this.setState({ linkModal:null });
+  };
+  onLinkCancel = () => { this.setState({ linkModal:null }); };
+  onCropOpen = (e) => {
+    const i = +e.currentTarget.dataset.idx;
+    const src = (this.cur().blocks[i].src||'').trim();
+    if (!src) return;
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 520, scale = Math.min(1, maxW/img.naturalWidth);
+      const dispW = Math.round(img.naturalWidth*scale), dispH = Math.round(img.naturalHeight*scale);
+      const box = { x: Math.round(dispW*0.08), y: Math.round(dispH*0.08), w: Math.round(dispW*0.84), h: Math.round(dispH*0.84) };
+      this._ratio = null;
+      this.setState({ crop: { idx:i, src, natW:img.naturalWidth, natH:img.naturalHeight, dispW, dispH, box }, cropRatio:'free' });
+    };
+    img.onerror = () => window.alert('Could not load this image to crop.');
+    img.src = src;
+  };
+  _clamp(v,lo,hi){ return Math.max(lo, Math.min(hi, v)); }
+  onBoxDown = (e) => { e.preventDefault(); e.stopPropagation(); this._mode='move'; this._sx=e.clientX; this._sy=e.clientY; this._box={...this.state.crop.box}; document.addEventListener('pointermove',this.onWinMove); document.addEventListener('pointerup',this.onWinUp); };
+  onHandleDown = (e) => { e.preventDefault(); e.stopPropagation(); this._mode='resize'; this._sx=e.clientX; this._sy=e.clientY; this._box={...this.state.crop.box}; document.addEventListener('pointermove',this.onWinMove); document.addEventListener('pointerup',this.onWinUp); };
+  onWinMove = (e) => {
+    if (!this._mode) return;
+    const c = this.state.crop, dw=c.dispW, dh=c.dispH;
+    const dx=e.clientX-this._sx, dy=e.clientY-this._sy;
+    let box = { ...this._box };
+    if (this._mode==='move'){
+      box.x = this._clamp(this._box.x+dx, 0, dw-box.w);
+      box.y = this._clamp(this._box.y+dy, 0, dh-box.h);
+    } else {
+      box.w = this._clamp(this._box.w+dx, 30, dw-box.x);
+      if (this._ratio){ box.h = box.w/this._ratio; if (box.y+box.h>dh){ box.h=dh-box.y; box.w=box.h*this._ratio; } }
+      else { box.h = this._clamp(this._box.h+dy, 30, dh-box.y); }
+    }
+    this.setState({ crop: { ...c, box } });
+  };
+  onWinUp = () => { this._mode=null; document.removeEventListener('pointermove',this.onWinMove); document.removeEventListener('pointerup',this.onWinUp); };
+  onCropAspect = (e) => {
+    const r = e.currentTarget.dataset.ratio, c = this.state.crop;
+    if (r==='free'){ this._ratio=null; this.setState({ cropRatio:'free' }); return; }
+    const [a,b] = r.split(':').map(Number); this._ratio = a/b;
+    let box = { ...c.box };
+    box.h = box.w/this._ratio;
+    if (box.y+box.h > c.dispH){ box.h = c.dispH-box.y; box.w = box.h*this._ratio; }
+    if (box.x+box.w > c.dispW){ box.w = c.dispW-box.x; box.h = box.w/this._ratio; }
+    this.setState({ crop: { ...c, box }, cropRatio:r });
+  };
+  onCropApply = () => {
+    const c = this.state.crop, sc = c.natW/c.dispW;
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(c.box.w*sc));
+        canvas.height = Math.max(1, Math.round(c.box.h*sc));
+        canvas.getContext('2d').drawImage(img, c.box.x*sc, c.box.y*sc, c.box.w*sc, c.box.h*sc, 0, 0, canvas.width, canvas.height);
+        const url = canvas.toDataURL('image/jpeg', 0.9);
+        const blocks = this.cur().blocks.map((b,idx)=> idx===c.idx ? { ...b, src:url } : b);
+        this.updateCur({ blocks });
+        this.setState({ crop:null });
+      } catch(err){ window.alert("This image can't be cropped in the browser because it's hosted elsewhere. Upload the photo from your computer to crop it."); }
+    };
+    img.src = c.src;
+  };
+  onCropCancel = () => { this.onWinUp(); this.setState({ crop:null }); };
+  onFile = (e) => {
+    const i = +e.currentTarget.dataset.idx, file = e.currentTarget.files && e.currentTarget.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const blocks = this.cur().blocks.map((b,idx) => idx===i ? { ...b, src: reader.result } : b);
+      this.updateCur({ blocks });
+    };
+    reader.readAsDataURL(file);
+  };
+  onBlockType = (e) => {
+    const i = +e.currentTarget.dataset.idx, v = e.currentTarget.value;
+    const blocks = this.cur().blocks.map((b,idx) => idx===i ? { ...b, type: v } : b);
+    this.updateCur({ blocks });
+  };
+  onRemoveBlock = (e) => {
+    const i = +e.currentTarget.dataset.idx;
+    this.updateCur({ blocks: this.cur().blocks.filter((_,idx)=>idx!==i) });
+  };
+  onMove = (e) => {
+    const i = +e.currentTarget.dataset.idx, dir = +e.currentTarget.dataset.dir, j = i+dir;
+    const blocks = this.cur().blocks.slice();
+    if (j<0 || j>=blocks.length) return;
+    [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
+    this.updateCur({ blocks });
+  };
+
+  onExport = () => {
+    const clean = this.state.posts.map(p => ({ id: this.slug(p.title)||p.id, title: p.title, category: p.category, date: p.date, excerpt: p.excerpt, status: p.status, blocks: (p.blocks||[]).map(b => b.type==='image' ? { type:'image', src:b.src||'', text:b.text||'' } : { type:b.type, text:b.text||'' }) }));
+    this.setState({ modal: 'export', exportText: JSON.stringify(clean, null, 2), copyLabel: 'Copy to clipboard' });
+  };
+  onDownload = () => {
+    try {
+      const blob = new Blob([this.state.exportText], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'posts.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+    } catch(e){ window.alert('Download blocked — copy the text instead.'); }
+  };
+  onCopy = () => {
+    try { navigator.clipboard.writeText(this.state.exportText); this.setState({ copyLabel: 'Copied ✓' }); }
+    catch(e){ this.setState({ copyLabel: 'Select the text and copy' }); }
+  };
+  onHelp = () => { this.setState({ modal: 'help' }); };
+  onCloseModal = () => { this.setState({ modal: null }); };
+  stop = (e) => { e.stopPropagation(); };
+
+  renderVals(){
+    const { posts, selectedId, tab, modal } = this.state;
+    const counts = { all: posts.length, draft: 0, published: 0, archived: 0 };
+    posts.forEach(p => { counts[p.status] = (counts[p.status]||0)+1; });
+    const mkTab = (value,label) => ({ value, label, count: counts[value],
+      bg: tab===value ? '#eef4e7' : 'transparent', color: tab===value ? '#21390f' : '#7c8374',
+      line: tab===value ? '#64aa44' : 'transparent', onClick: () => this.setState({ tab: value }) });
+    const tabs = [ mkTab('all','All'), mkTab('draft','Drafts'), mkTab('published','Live'), mkTab('archived','Archive') ];
+
+    const list = posts.filter(p => tab==='all' ? true : p.status===tab).map(p => {
+      const sel = p.id===selectedId;
+      const accent = p.status==='published' ? '#64aa44' : p.status==='archived' ? '#b6bdac' : '#e0a83a';
+      return { id: p.id, title: p.title || 'Untitled post', category: p.category, date: p.date,
+        bg: sel ? '#eef4e7' : '#fff', border: sel ? '#a9cf8e' : '#e2e6dc', accent };
+    });
+
+    const cur = this.cur();
+    const categories = ['Shopfitting','Pharmacy','Joinery','Commercial','Maintenance','Design & Construct'];
+
+    let statusOpts = [], blocks = [], preview = [];
+    if (cur){
+      const mkS = (value,label) => { const on = cur.status===value;
+        const c = value==='published' ? '#64aa44' : value==='archived' ? '#8a9182' : '#e0a83a';
+        return { value, label, bg: on ? c : '#fff', color: on ? '#fff' : '#4f5a44', border: on ? c : '#c8cec1' }; };
+      statusOpts = [ mkS('draft','Draft'), mkS('published','Publish'), mkS('archived','Archive') ];
+
+      const phMap = { p:'Write a paragraph…', h2:'Section heading', h3:'Sub-heading', pull:'A short standout quote', list:'One bullet per line' };
+      blocks = (cur.blocks||[]).map((b,i) => { const src=(b.src||'').trim(); const isData=src.startsWith('data:');
+        return { i, type: b.type, text: b.text||'', src, srcField: isData ? '' : src,
+        isImage: b.type==='image', isText: b.type!=='image', noSrc: b.type==='image' && !src,
+        hasSrcFlag: b.type==='image' && !!src,
+        imgEl: (b.type==='image' && src) ? React.createElement('img',{src,alt:'',style:{width:'100%',maxHeight:'220px',objectFit:'cover',display:'block',border:'1px solid #cdd4c4',marginBottom:'8px'}}) : null,
+        rows: b.type==='p' ? 4 : b.type==='list' ? 4 : 2, ph: phMap[b.type]||'' }; });
+
+      preview = (cur.blocks||[]).map(b => {
+        const t = b.text||'', src = (b.src||'').trim();
+        return { isP: b.type==='p', isH2: b.type==='h2', isH3: b.type==='h3', isPull: b.type==='pull',
+          isList: b.type==='list', isImage: b.type==='image', src,
+          imgEl: (b.type==='image' && src) ? React.createElement('img',{src,alt:'',style:{width:'100%',display:'block',border:'1px solid #cdd4c4'}}) : null,
+          noImg: b.type==='image' && !src,
+          text: t, htmlEl: this.fmtEl(t), hasCaption: b.type==='image' && t.trim().length>0,
+          items: b.type==='list' ? t.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>({ el: this.fmtEl(s) })) : [] };
+      });
+    }
+
+    const addBtns = [ {type:'p',label:'Paragraph'},{type:'h2',label:'Heading'},{type:'h3',label:'Sub-heading'},{type:'pull',label:'Quote'},{type:'list',label:'List'},{type:'image',label:'Photo'} ];
+
+    const crop = this.state.crop;
+    let cropVals = { cropOpen:false };
+    if (crop){
+      const rt = this.state.cropRatio||'free';
+      const mkA = (value,label) => ({ value, label, bg: rt===value?'#64aa44':'#eef1ea', color: rt===value?'#fff':'#3a3f36' });
+      cropVals = {
+        cropOpen:true, cropW:crop.dispW, cropH:crop.dispH,
+        boxX:Math.round(crop.box.x), boxY:Math.round(crop.box.y), boxW:Math.round(crop.box.w), boxH:Math.round(crop.box.h),
+        cropImgEl: React.createElement('img',{ src:crop.src, draggable:false, style:{ display:'block', width:crop.dispW+'px', height:crop.dispH+'px', userSelect:'none', pointerEvents:'none' } }),
+        cropAspects: [ mkA('free','Free'), mkA('1:1','Square'), mkA('4:3','4:3'), mkA('3:2','3:2'), mkA('16:9','16:9') ],
+        onBoxDown:this.onBoxDown, onHandleDown:this.onHandleDown, onCropAspect:this.onCropAspect, onCropApply:this.onCropApply, onCropCancel:this.onCropCancel
+      };
+    }
+
+    return {
+      tabs, list, listEmpty: list.length===0,
+      noSelection: !cur, hasSelection: !!cur, cur: cur || {},
+      categories, statusOpts, blocks, addBtns, preview,
+      pvTitle: cur ? (cur.title || 'Untitled post') : '', pvDate: cur ? cur.date : '',
+      onNew: this.onNew, onExport: this.onExport, onHelp: this.onHelp,
+      onSelect: this.onSelect, onField: this.onField, onStatus: this.onStatus, onDelete: this.onDelete,
+      onAddBlock: this.onAddBlock, onBlock: this.onBlock, onBlockType: this.onBlockType, onFile: this.onFile, onCropOpen: this.onCropOpen,
+      ...cropVals,
+      onRemoveBlock: this.onRemoveBlock, onMove: this.onMove, onFmt: this.onFmt,
+      linkOpen: !!this.state.linkModal, linkUrl: this.state.linkModal ? this.state.linkModal.url : '',
+      linkText: this.state.linkModal ? (this.state.linkModal.sel||'') : '',
+      onLinkUrl: this.onLinkUrl, onLinkInsert: this.onLinkInsert, onLinkCancel: this.onLinkCancel,
+      onDownload: this.onDownload, onCopy: this.onCopy, onCloseModal: this.onCloseModal, stop: this.stop,
+      modalOpen: !!modal, isExport: modal==='export', isHelp: modal==='help',
+      modalTitle: modal==='export' ? 'Download for your website' : 'How the Blog Manager works',
+      exportText: this.state.exportText || '', copyLabel: this.state.copyLabel
+    };
+  }
+}
+</script>
+</body>
+</html>
